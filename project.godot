@@ -11,12 +11,21 @@ config_version=5
 [application]
 
 config/name="InventoryOOP-vs-DOD"
+run/main_scene="uid://cjp2y8tsgr7wb"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [dotnet]
 
 project/assembly_name="InventoryOOP-vs-DOD"
+
+[file_customization]
+
+folder_colors={
+"res://Resources/": "orange",
+"res://Scenes/": "yellow",
+"res://Scripts/": "purple"
+}
 
 [physics]
 
