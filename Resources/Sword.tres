@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://baow88y8vujga"]
+
+[ext_resource type="Script" uid="uid://cw477xkfyq3la" path="res://Scripts/Equipment/Weapon.cs" id="1_j662n"]
+[ext_resource type="Script" uid="uid://vvp404kusuhv" path="res://Scripts/Character/Stats.cs" id="2_5kvlf"]
+[ext_resource type="Texture2D" uid="uid://j1coskw4galc" path="res://Assets/Sprites/EquipmentSpriteSheet.png" id="2_toyaj"]
+
+[sub_resource type="Resource" id="Resource_cg0i0"]
+script = ExtResource("2_5kvlf")
+max_hp = 0
+hp = 0
+defense = 0
+metadata/_custom_type_script = "uid://vvp404kusuhv"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kvlf"]
+atlas = ExtResource("2_toyaj")
+region = Rect2(0, 0, 45, 72)
+
+[resource]
+script = ExtResource("1_j662n")
+stats = SubResource("Resource_cg0i0")
+name = "Sword"
+texture = SubResource("AtlasTexture_5kvlf")
+metadata/_custom_type_script = "uid://cw477xkfyq3la"

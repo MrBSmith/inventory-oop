@@ -1,5 +1,10 @@
-using System.Collections.Generic;
+using Godot;
+using Godot.Collections;
 
-public class Inventory {
-	[Export] public List<Equipment> : items = new List<Equipment>();
+[GlobalClass] public partial class Inventory : Resource {
+	[Export] public Array<Equipment> items = new Array<Equipment>();
+
+    public void removeItem(Equipment item) {
+        this.items.Remove(item);
+    }
 }

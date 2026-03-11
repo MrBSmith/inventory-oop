@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Armor" format=3 uid="uid://bno3cudnrt1by"]
+
+[ext_resource type="Script" uid="uid://e5w1c4qv0tm3" path="res://Scripts/Equipment/Armor.cs" id="1_qmqdj"]
+[ext_resource type="Script" uid="uid://vvp404kusuhv" path="res://Scripts/Character/Stats.cs" id="2_6mb8e"]
+[ext_resource type="Texture2D" uid="uid://j1coskw4galc" path="res://Assets/Sprites/EquipmentSpriteSheet.png" id="3_e35i6"]
+
+[sub_resource type="Resource" id="Resource_uur6y"]
+script = ExtResource("2_6mb8e")
+max_hp = 0
+hp = 0
+defense = 0
+strenght = 1
+metadata/_custom_type_script = "uid://vvp404kusuhv"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4ihi"]
+atlas = ExtResource("3_e35i6")
+region = Rect2(45, 0, 45, 72)
+
+[resource]
+script = ExtResource("1_qmqdj")
+stats = SubResource("Resource_uur6y")
+name = "Plate Armor"
+texture = SubResource("AtlasTexture_b4ihi")
+metadata/_custom_type_script = "uid://e5w1c4qv0tm3"

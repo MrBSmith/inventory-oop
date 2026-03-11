@@ -1,13 +1,10 @@
 using Godot;
+using System;
 
-abstract public class Equipment : Resource {
-    [Export] CharacterStats : stats_change;
+[GlobalClass] public abstract partial class Equipment : Resource {
+    [Export] public Stats stats;
+    [Export] public String name;
+    [Export] public Texture2D texture;
 }
 
-public class Weapon : Equipment {
-    [Export] DamageType : damage_type_flag;
-}
 
-public class Armor : Equipment {
-    [Export] DamageType : resistance_type_flag;
-}

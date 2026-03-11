@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://bltb8x33adbu"]
+
+[ext_resource type="Script" uid="uid://b6h0ldffnky1c" path="res://Scripts/Game/Game.cs" id="1_fgofq"]
+[ext_resource type="PackedScene" uid="uid://cjp2y8tsgr7wb" path="res://Scenes/InventoryView.tscn" id="1_iukft"]
+[ext_resource type="PackedScene" uid="uid://doplgp7yf0w4y" path="res://Scenes/EquipmentSlot.tscn" id="2_2irst"]
+[ext_resource type="Script" uid="uid://c3qxqogegdvf0" path="res://Scripts/Backend/Backend.cs" id="2_gl6un"]
+[ext_resource type="Script" uid="uid://bpkllq5il0pvq" path="res://Scripts/View/View.cs" id="3_2irst"]
+[ext_resource type="Script" uid="uid://1th5l0dkpqut" path="res://Scripts/Character/Character.cs" id="4_bf53h"]
+[ext_resource type="Script" uid="uid://c1n5kea77prlx" path="res://Scripts/View/CharacterView.cs" id="4_dahhg"]
+[ext_resource type="FontFile" uid="uid://cqsdx4ttj14sa" path="res://Assets/Fonts/SmallPixelBold.ttf" id="5_3cx6b"]
+[ext_resource type="Resource" uid="uid://baow88y8vujga" path="res://Resources/Sword.tres" id="6_2irst"]
+[ext_resource type="Script" uid="uid://b6bystqkl7y6o" path="res://Scripts/Equipment/Equipment.cs" id="7_3so38"]
+[ext_resource type="Script" uid="uid://cgb3j8s0jtdqu" path="res://Scripts/Inventory/Inventory.cs" id="8_3cx6b"]
+[ext_resource type="Script" uid="uid://vvp404kusuhv" path="res://Scripts/Character/Stats.cs" id="8_dahhg"]
+[ext_resource type="Resource" uid="uid://bno3cudnrt1by" path="res://Resources/Armor.tres" id="11_3so38"]
+
+[sub_resource type="Resource" id="Resource_3so38"]
+script = ExtResource("8_dahhg")
+metadata/_custom_type_script = "uid://vvp404kusuhv"
+
+[sub_resource type="Resource" id="Resource_4q8tf"]
+script = ExtResource("4_bf53h")
+weapon = ExtResource("6_2irst")
+stats = SubResource("Resource_3so38")
+metadata/_custom_type_script = "uid://1th5l0dkpqut"
+
+[sub_resource type="Resource" id="Resource_x3xnh"]
+script = ExtResource("8_3cx6b")
+items = Array[ExtResource("7_3so38")]([ExtResource("11_3so38")])
+metadata/_custom_type_script = "uid://cgb3j8s0jtdqu"
+
+[node name="Game" type="Node2D" unique_id=565500902 node_paths=PackedStringArray("view", "backend")]
+script = ExtResource("1_fgofq")
+view = NodePath("CanvasLayer/View")
+backend = NodePath("Backend")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2151468]
+
+[node name="View" type="VBoxContainer" parent="CanvasLayer" unique_id=147174392 node_paths=PackedStringArray("characterView", "inventoryView")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_2irst")
+characterView = NodePath("CharacterView")
+inventoryView = NodePath("InventoryView")
+metadata/_edit_lock_ = true
+
+[node name="CharacterView" type="HBoxContainer" parent="CanvasLayer/View" unique_id=1804270831 node_paths=PackedStringArray("weaponSlot", "armorSlot")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_constants/separation = 9
+script = ExtResource("4_dahhg")
+weaponSlot = NodePath("EquipmentSlot")
+armorSlot = NodePath("EquipmentSlot2")
+
+[node name="EquipmentSlot" parent="CanvasLayer/View/CharacterView" unique_id=1847806490 instance=ExtResource("2_2irst")]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="EquipmentSlot2" parent="CanvasLayer/View/CharacterView" unique_id=328229923 instance=ExtResource("2_2irst")]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/View/CharacterView" unique_id=1671115173]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/View/CharacterView/VBoxContainer" unique_id=2084182077]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_3cx6b")
+
+[node name="Label2" type="Label" parent="CanvasLayer/View/CharacterView/VBoxContainer" unique_id=1642876574]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_3cx6b")
+
+[node name="Label3" type="Label" parent="CanvasLayer/View/CharacterView/VBoxContainer" unique_id=1877423658]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_3cx6b")
+
+[node name="Label4" type="Label" parent="CanvasLayer/View/CharacterView/VBoxContainer" unique_id=1769897579]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_3cx6b")
+
+[node name="InventoryView" parent="CanvasLayer/View" unique_id=23706403 instance=ExtResource("1_iukft")]
+layout_mode = 2
+
+[node name="Backend" type="Node" parent="." unique_id=644066051]
+script = ExtResource("2_gl6un")
+character = SubResource("Resource_4q8tf")
+inventory = SubResource("Resource_x3xnh")

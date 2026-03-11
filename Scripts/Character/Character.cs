@@ -1,20 +1,39 @@
-[Flags] public enum DamageType {
-    FIRE      = 1 << 0,
-    POISON    = 1 << 1,
-    LIGHTNING = 1 << 2,
-};
+using Godot;
 
-public class Character {
-    [Export] public Weapon : weapon;
-    [Export] public Armor : armor;
-    [Export] public Stats : stats;
+[GlobalClass] public partial class Character : Resource {
+	[Signal] public delegate void WeaponChangedEventHandler(Weapon weapon);
+	[Signal] public delegate void ArmorChangedEventHandler(Armor armor);
+
+	private Weapon _weapon;
+	[Export] public Weapon weapon {
+		get => _weapon;
+		set {
+			if (value != _weapon) {
+				_weapon = value;
+				EmitSignal(SignalName.WeaponChanged, _weapon);
+			}
+		}
+	}
+
+	private Armor _armor;
+	[Export] public Armor armor {
+		get => _armor;
+		set {
+			if (value != _armor) {
+				_armor = value;
+				EmitSignal(SignalName.ArmorChanged, _weapon);
+			}
+		}
+	}
+	[Export] private Stats stats;
+
+	public void equip(Equipment equipment) {
+		switch (equipment) {
+			case Weapon w: weapon = w; break;
+			case Armor a:  armor = a;  break;
+			default:
+				GD.PushError("Invalid equipment type");
+				break;
+		}
+	}
 }
-
-public class Stats {
-    [Export] public int max_hp = 99;
-    [Export] public int hp = 99;
-    [Export] public int defense = 10;
-    [Export] public int force = 10;
-}
-
-
