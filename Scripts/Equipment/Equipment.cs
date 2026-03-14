@@ -5,6 +5,7 @@ using System;
     [Export] public Stats stats;
     [Export] public String name;
     [Export] public Texture2D texture;
+    [Export] public EquipmentSlotType slotTypeFlag;
 }
 
 

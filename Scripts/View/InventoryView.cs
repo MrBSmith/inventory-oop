@@ -5,26 +5,22 @@ using System.Linq;
 [GlobalClass] public partial class InventoryView : HBoxContainer {
 	[Signal] public delegate void InventoryChangedEventHandler();
 
-    private Inventory _inventory;
-    public Inventory inventory {
-        get => _inventory;
-        set {
-            if (value != _inventory) {
-                _inventory = value;
-                EmitSignal(SignalName.InventoryChanged, _inventory);
-            }
-        }
-    }
+	private Inventory inventory;
 
-    public void _UpdateInventory(Inventory inv) {
-        Array<EquipmentSlot> slots = new Array<EquipmentSlot>(
-            GetChildren().OfType<EquipmentSlot>()
-        );
+	public void Feed(Inventory inv) {
+		inventory = inv;
+		_Update();
+	}
 
-        for (int i = 0; i < slots.Count; i++) {
-            EquipmentSlot slot = slots[i];
-            Equipment item = i < inventory.items.Count ? inventory.items[i] : null;
-            slot.Feed(item);
-        }
-    }
+	public void _Update() {
+		Array<EquipmentSlotView> slots = new Array<EquipmentSlotView>(
+			GetChildren().OfType<EquipmentSlotView>()
+		);
+
+		for (int i = 0; i < slots.Count; i++) {
+			EquipmentSlotView slot = slots[i];
+			Equipment item = i < inventory.items.Count ? inventory.items[i] : null;
+			slot.Feed(item);
+		}
+	}
 }

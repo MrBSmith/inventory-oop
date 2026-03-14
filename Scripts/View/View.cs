@@ -5,7 +5,7 @@ using Godot;
 	[Export] private InventoryView inventoryView;
 
 	public void Feed(Character chara, Inventory inv) {
-		characterView.character = chara;
-		inventoryView.inventory = inv;
+		characterView.Feed(chara);
+		inventoryView.Feed(inv);
 	}
 }

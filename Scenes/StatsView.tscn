@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://djqytyhhvopdg"]
+
+[ext_resource type="Script" uid="uid://c7i6wka2i0v83" path="res://Scripts/View/StatsView.cs" id="1_8evod"]
+[ext_resource type="FontFile" uid="uid://cqsdx4ttj14sa" path="res://Assets/Fonts/SmallPixelBold.ttf" id="1_wm31s"]
+
+[node name="StatsView" type="VBoxContainer" unique_id=1949635542 node_paths=PackedStringArray("maxHpLabel", "hpLabel", "defenseLabel", "strengthLabel")]
+script = ExtResource("1_8evod")
+maxHpLabel = NodePath("MaxHp")
+hpLabel = NodePath("Hp")
+defenseLabel = NodePath("Defense")
+strengthLabel = NodePath("Strength")
+
+[node name="MaxHp" type="Label" parent="." unique_id=1756971836]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wm31s")
+
+[node name="Hp" type="Label" parent="." unique_id=1807684492]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wm31s")
+
+[node name="Defense" type="Label" parent="." unique_id=1283993588]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wm31s")
+
+[node name="Strength" type="Label" parent="." unique_id=2101572618]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wm31s")

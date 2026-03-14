@@ -6,10 +6,6 @@
 
 [sub_resource type="Resource" id="Resource_uur6y"]
 script = ExtResource("2_6mb8e")
-max_hp = 0
-hp = 0
-defense = 0
-strenght = 1
 metadata/_custom_type_script = "uid://vvp404kusuhv"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b4ihi"]

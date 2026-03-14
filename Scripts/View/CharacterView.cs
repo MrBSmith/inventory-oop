@@ -2,56 +2,35 @@ using Godot;
 using Godot.Collections;
 
 [GlobalClass] public partial class CharacterView : HBoxContainer {
-	[Export] private EquipmentSlot weaponSlot;
-	[Export] private EquipmentSlot armorSlot;
-	[Export] private VBoxContainer statLabelContainer;
-
-	private Character _character;
-	[Export] public Character character {
-		get => _character;
-		set {
-			if (value != _character) {
-				_character = value;
-				_Update();
-			}
-		}
-	}
+	[Export] private Array<EquipmentSlotView> slotViews;
+	[Export] private StatsView statsView;
+	[Export] private Character character;
 
 	public override void _Ready() {
 		_Update();
 	}
 
+	public void Feed(Character c) {
+		character = c;
+		_Update();
+	}
+
 	private void _Update() {
-		Weapon weapon = character != null ? character.weapon : null;
-		Armor armor = character != null ? character.armor : null;
-		Stats stats = character != null ? character.stats : null;
-
-		_UpdateWeapon(weapon);
-		_UpdateArmor(armor);
-		_UpdateStatLabels(stats);
+        _UpdateStats();
+        _UpdateSlots();
 	}
 
-	private void _UpdateWeapon(Weapon weapon) {
-		weaponSlot.Feed(weapon);
-	}
+    private void _UpdateStats() {
+		Stats stats = character != null ? character.GetStatsWithModifiers() : null;
+		statsView.Feed(stats);
+    }
 
-	private void _UpdateArmor(Armor armor) {
-		armorSlot.Feed(armor);
-	}
-
-	private void _UpdateStatLabels(Stats stats) {
-		if (stats == null) return;
-		Array<Node> labels = statLabelContainer.GetChildren();
-		CSharpScript script = (CSharpScript)stats.GetScript();
-		Array<Dictionary> statsProperties = script.GetScriptPropertyList();
-
-		for (int i = 0; i < statsProperties.Count; i++) {
-			if (i >= labels.Count) { break; }
-			Label label = labels[i] as Label;
-			Dictionary property = statsProperties[i];
-			string propertyName = property["name"].AsString();
-			int value = stats.Get(propertyName).AsInt32();
-			label.Text = $"{propertyName} : {value}";
+	private void _UpdateSlots() {
+		Array<EquipmentSlot> slots = (character != null) ? character.slots : new Array<EquipmentSlot>{};
+		for (int i = 0; i < slotViews.Count; i++) {
+			EquipmentSlot slot = (i < slots.Count) ? slots[i] : null;
+			EquipmentSlotView slotView = (i < slotViews.Count) ? slotViews[i] : null;
+			slotView.Feed(slot);
 		}
 	}
 }

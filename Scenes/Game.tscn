@@ -5,23 +5,39 @@
 [ext_resource type="PackedScene" uid="uid://doplgp7yf0w4y" path="res://Scenes/EquipmentSlot.tscn" id="2_2irst"]
 [ext_resource type="Script" uid="uid://c3qxqogegdvf0" path="res://Scripts/Backend/Backend.cs" id="2_gl6un"]
 [ext_resource type="Script" uid="uid://bpkllq5il0pvq" path="res://Scripts/View/View.cs" id="3_2irst"]
-[ext_resource type="Script" uid="uid://1th5l0dkpqut" path="res://Scripts/Character/Character.cs" id="4_bf53h"]
 [ext_resource type="Script" uid="uid://c1n5kea77prlx" path="res://Scripts/View/CharacterView.cs" id="4_dahhg"]
-[ext_resource type="FontFile" uid="uid://cqsdx4ttj14sa" path="res://Assets/Fonts/SmallPixelBold.ttf" id="5_3cx6b"]
-[ext_resource type="Resource" uid="uid://baow88y8vujga" path="res://Resources/Sword.tres" id="6_2irst"]
+[ext_resource type="PackedScene" uid="uid://djqytyhhvopdg" path="res://Scenes/StatsView.tscn" id="5_3cx6b"]
 [ext_resource type="Script" uid="uid://b6bystqkl7y6o" path="res://Scripts/Equipment/Equipment.cs" id="7_3so38"]
 [ext_resource type="Script" uid="uid://cgb3j8s0jtdqu" path="res://Scripts/Inventory/Inventory.cs" id="8_3cx6b"]
-[ext_resource type="Script" uid="uid://vvp404kusuhv" path="res://Scripts/Character/Stats.cs" id="8_dahhg"]
+[ext_resource type="Script" uid="uid://1th5l0dkpqut" path="res://Scripts/Character/Character.cs" id="8_3so38"]
+[ext_resource type="Script" uid="uid://dvvd15agkwnp6" path="res://Scripts/Equipment/EquipmentSlot.cs" id="9_3cx6b"]
+[ext_resource type="Resource" uid="uid://baow88y8vujga" path="res://Resources/Sword.tres" id="10_3cx6b"]
 [ext_resource type="Resource" uid="uid://bno3cudnrt1by" path="res://Resources/Armor.tres" id="11_3so38"]
+[ext_resource type="Script" uid="uid://vvp404kusuhv" path="res://Scripts/Character/Stats.cs" id="11_wxwew"]
 
-[sub_resource type="Resource" id="Resource_3so38"]
-script = ExtResource("8_dahhg")
-metadata/_custom_type_script = "uid://vvp404kusuhv"
+[sub_resource type="Resource" id="Resource_wxwew"]
+script = ExtResource("9_3cx6b")
+equipment = ExtResource("10_3cx6b")
+slotTypeFlag = 1
+metadata/_custom_type_script = "uid://dvvd15agkwnp6"
+
+[sub_resource type="Resource" id="Resource_acvyw"]
+script = ExtResource("9_3cx6b")
+slotTypeFlag = 4
+metadata/_custom_type_script = "uid://dvvd15agkwnp6"
 
 [sub_resource type="Resource" id="Resource_4q8tf"]
-script = ExtResource("4_bf53h")
-weapon = ExtResource("6_2irst")
-stats = SubResource("Resource_3so38")
+script = ExtResource("11_wxwew")
+maxHp = 10
+hp = 10
+defense = 2
+strength = 2
+metadata/_custom_type_script = "uid://vvp404kusuhv"
+
+[sub_resource type="Resource" id="Resource_alh3a"]
+script = ExtResource("8_3so38")
+slots = Array[ExtResource("9_3cx6b")]([SubResource("Resource_wxwew"), SubResource("Resource_acvyw")])
+stats = SubResource("Resource_4q8tf")
 metadata/_custom_type_script = "uid://1th5l0dkpqut"
 
 [sub_resource type="Resource" id="Resource_x3xnh"]
@@ -47,49 +63,34 @@ characterView = NodePath("CharacterView")
 inventoryView = NodePath("InventoryView")
 metadata/_edit_lock_ = true
 
-[node name="CharacterView" type="HBoxContainer" parent="CanvasLayer/View" unique_id=1804270831 node_paths=PackedStringArray("weaponSlot", "armorSlot", "statLabelContainer")]
+[node name="CharacterView" type="HBoxContainer" parent="CanvasLayer/View" unique_id=1804270831 node_paths=PackedStringArray("slotViews", "statsView")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 theme_override_constants/separation = 9
 script = ExtResource("4_dahhg")
-weaponSlot = NodePath("EquipmentSlot")
-armorSlot = NodePath("EquipmentSlot2")
-statLabelContainer = NodePath("StatsContainer")
+slotViews = [NodePath("EquipmentSlot"), NodePath("EquipmentSlot2")]
+statsView = NodePath("StatsView")
 
 [node name="EquipmentSlot" parent="CanvasLayer/View/CharacterView" unique_id=1847806490 instance=ExtResource("2_2irst")]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
+slotType = 4
 
 [node name="EquipmentSlot2" parent="CanvasLayer/View/CharacterView" unique_id=328229923 instance=ExtResource("2_2irst")]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
+slotType = 1
 
-[node name="StatsContainer" type="VBoxContainer" parent="CanvasLayer/View/CharacterView" unique_id=1671115173]
+[node name="StatsView" parent="CanvasLayer/View/CharacterView" unique_id=1949635542 instance=ExtResource("5_3cx6b")]
 layout_mode = 2
-
-[node name="Label" type="Label" parent="CanvasLayer/View/CharacterView/StatsContainer" unique_id=2084182077]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("5_3cx6b")
-
-[node name="Label2" type="Label" parent="CanvasLayer/View/CharacterView/StatsContainer" unique_id=1642876574]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("5_3cx6b")
-
-[node name="Label3" type="Label" parent="CanvasLayer/View/CharacterView/StatsContainer" unique_id=1877423658]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("5_3cx6b")
-
-[node name="Label4" type="Label" parent="CanvasLayer/View/CharacterView/StatsContainer" unique_id=1769897579]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("5_3cx6b")
 
 [node name="InventoryView" parent="CanvasLayer/View" unique_id=23706403 instance=ExtResource("1_iukft")]
 layout_mode = 2
 
 [node name="Backend" type="Node" parent="." unique_id=644066051]
 script = ExtResource("2_gl6un")
-character = SubResource("Resource_4q8tf")
+character = SubResource("Resource_alh3a")
 inventory = SubResource("Resource_x3xnh")
