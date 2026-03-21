@@ -38,6 +38,14 @@ using Godot.Collections;
 		slot.Unequip();
 	}
 
+	public void SimulateEquipment(Equipment equipment) {
+		if (equipment != null) {
+			EventBus.Instance.EmitSignal(
+				EventBus.SignalName.EquipmentPreviewStarted, equipment.stats
+			);
+		}
+	}
+
 	private EquipmentSlot FindValidEquipmentSlot(EquipmentSlotType slotTypeFlag) {
 		foreach (EquipmentSlot slot in slots) {
 			if (slot.CanEquip(slotTypeFlag)) {
@@ -59,7 +67,7 @@ using Godot.Collections;
 
 		foreach(Equipment e in GetEquipment()) {
 			if (e == null) continue;
-			result.add(e.stats);
+			result.Add(e.stats);
 		}
 
 		return result;

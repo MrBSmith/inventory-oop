@@ -8,6 +8,8 @@ using Godot.Collections;
 
 	public override void _Ready() {
 		_Update();
+		EventBus.Instance.EquipmentPreviewStarted += statsView.FeedDiff;
+		EventBus.Instance.EquipmentPreviewEnded += () => statsView.FeedDiff(null);
 	}
 
 	public void Feed(Character c) {
@@ -16,14 +18,14 @@ using Godot.Collections;
 	}
 
 	private void _Update() {
-        _UpdateStats();
-        _UpdateSlots();
+		_UpdateStats();
+		_UpdateSlots();
 	}
 
-    private void _UpdateStats() {
+	private void _UpdateStats() {
 		Stats stats = character != null ? character.GetStatsWithModifiers() : null;
 		statsView.Feed(stats);
-    }
+	}
 
 	private void _UpdateSlots() {
 		Array<EquipmentSlot> slots = (character != null) ? character.slots : new Array<EquipmentSlot>{};
