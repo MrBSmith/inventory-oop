@@ -7,14 +7,6 @@ using Godot;
 
 	public override void _Ready() {
 		_Update();
-		MouseEntered += () => {
-			EventBus.Instance.EmitSignal(EventBus.SignalName.EquipmentPreviewRequest, equipment);
-			GD.Print("Mouse Entered");
-		};
-		MouseExited += () => { 
-			EventBus.Instance.EmitSignal(EventBus.SignalName.EquipmentPreviewEnded);
-			GD.Print("Mouse Exited");
-		};
 	}
 
 	public void Feed(Equipment e) {

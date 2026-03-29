@@ -1,14 +1,9 @@
 using Godot;
 using Godot.Collections;
+using System.Linq;
 
-[GlobalClass] public partial class Character : Resource {
-	[Signal] public delegate void EquipmentChangedEventHandler();
-	[Signal] public delegate void StatsChangedEventHandler();
-
-	[Export] public Array<EquipmentSlot> slots = new Array<EquipmentSlot> {
-		new EquipmentSlot { slotTypeFlag = EquipmentSlotType.RightHand, },
-		new EquipmentSlot { slotTypeFlag = EquipmentSlotType.Torso, },
-	};
+[GlobalClass] public partial class Character : CharacterBase {
+	[Export] private Array<EquipmentSlot> slots = new Array<EquipmentSlot> {};
 
 	private Stats _stats;
 	[Export] public Stats stats {
@@ -21,59 +16,76 @@ using Godot.Collections;
 		}
 	}
 
-	public void Equip(Equipment equipment) {
-		if (equipment == null) {
-			return;
-		}
+	public bool CanEquip(Equipment equipment) {
+		if (equipment == null) return false;
+		EquipmentSlot slot = GetSlot(equipment.slotTypeFlag);
+		Stats stats = GetTotalStats();
+		return (slot != null && stats.meetsRequirments(equipment.requirements));
+	}
 
-		EquipmentSlot slot = FindValidEquipmentSlot(equipment.slotTypeFlag);
+	public override void Equip(Equipment equipment, InventoryBase inventory) {
+		if (equipment == null) return;
+
+		EquipmentSlot slot = GetSlot(equipment.slotTypeFlag);
 
 		if (slot != null) {
-			slot.Equip(equipment);
+			inventory.RemoveItem(equipment);
+			slot.AddItem(equipment);
+			RunEquipCascade(inventory);
+			EmitSignal(SignalName.EquipmentChanged);
 		}
 	}
 
-	public void Unequip(EquipmentSlotType slotTypeFlag) {
-		EquipmentSlot slot = FindValidEquipmentSlot(slotTypeFlag);
-		slot.Unequip();
+	public override void Unequip(Equipment item, InventoryBase inventory) {
+		EquipmentSlot slot = slots.FirstOrDefault(n => n.item == item);
+		if (slot != null && inventory.CanFit(item)) {
+			inventory.AddItem(item);
+			slot.RemoveItem();
+			var items = GetEquippedItems();
+			EmitSignal(SignalName.EquipmentChanged);
+		}
 	}
 
 	public void SimulateEquipment(Equipment equipment) {
+		if (!CanEquip(equipment)) {
+			EventBus.Instance.EmitSignal(EventBus.SignalName.EquipmentPreviewFailed);
+			return;
+		}
+		var preview = new CharacterPreview(this, equipment);
+		var previewStats = preview.GetTotalStats();
+		var diff = previewStats.Substract(GetTotalStats());
 		if (equipment != null) {
-			EventBus.Instance.EmitSignal(
-				EventBus.SignalName.EquipmentPreviewStarted, equipment.stats
-			);
+			EventBus.Instance.EmitSignal(EventBus.SignalName.EquipmentPreviewStarted, preview);
 		}
-	}
-
-	private EquipmentSlot FindValidEquipmentSlot(EquipmentSlotType slotTypeFlag) {
-		foreach (EquipmentSlot slot in slots) {
-			if (slot.CanEquip(slotTypeFlag)) {
-				return slot;
-			}
-		}
-		return null;
 	}
 
 	public EquipmentSlot GetSlot(EquipmentSlotType slotTypeFlag) {
-		foreach (EquipmentSlot slot in slots) {
-			return slot;
-		}
-		return null;
+		return slots.FirstOrDefault(s => s.CanFit(slotTypeFlag));
 	}
 
-	public Stats GetStatsWithModifiers() {
+	public override Stats GetTotalStats() {
 		Stats result = (stats != null) ? (Stats)stats.Duplicate() : new Stats();
 
-		foreach(Equipment e in GetEquipment()) {
+		foreach(Equipment e in GetEquippedItems()) {
 			if (e == null) continue;
-			result.Add(e.stats);
+			result = result.Add(e.stats);
 		}
 
 		return result;
 	}
 
-	public Array<Equipment> GetEquipment() {
-		return new Array<Equipment> {};
+	public override Array<Equipment> GetEquippedItems() {
+		var items = new Array<Equipment> {};
+		foreach (EquipmentSlot slot in slots) {
+			var item = slot.item;
+			if (item != null) {
+				items.Add(item);
+			}
+		}
+		return items;
+	}
+
+	public override Array<SlotBase> GetEquipmentSlots() {
+		return new Array<SlotBase>(slots.Select(slot => (SlotBase)slot));
 	}
 }

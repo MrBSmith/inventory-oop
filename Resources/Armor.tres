@@ -1,24 +1,28 @@
-[gd_resource type="Resource" script_class="Armor" format=3 uid="uid://bno3cudnrt1by"]
+[gd_resource type="Resource" script_class="Armor" format=3 uid="uid://dhwnglwnsmonm"]
 
-[ext_resource type="Script" uid="uid://e5w1c4qv0tm3" path="res://Scripts/Equipment/Armor.cs" id="1_qmqdj"]
-[ext_resource type="Script" uid="uid://vvp404kusuhv" path="res://Scripts/Character/Stats.cs" id="2_6mb8e"]
+[ext_resource type="Script" uid="uid://vvp404kusuhv" path="res://Scripts/Character/Stats.cs" id="1_qmqdj"]
+[ext_resource type="Script" uid="uid://e5w1c4qv0tm3" path="res://Scripts/Equipment/Armor.cs" id="2_qmqdj"]
 [ext_resource type="Texture2D" uid="uid://j1coskw4galc" path="res://Assets/Sprites/EquipmentSpriteSheet.png" id="3_e35i6"]
 
 [sub_resource type="Resource" id="Resource_uur6y"]
-script = ExtResource("2_6mb8e")
-maxHp = 2
-hp = 3
-defense = 5
-strength = -2
+script = ExtResource("1_qmqdj")
 metadata/_custom_type_script = "uid://vvp404kusuhv"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_b4ihi"]
+[sub_resource type="Resource" id="Resource_b4ihi"]
+script = ExtResource("1_qmqdj")
+hp = -5
+defense = 10
+metadata/_custom_type_script = "uid://vvp404kusuhv"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwcnn"]
 atlas = ExtResource("3_e35i6")
 region = Rect2(45, 0, 45, 72)
 
 [resource]
-script = ExtResource("1_qmqdj")
-stats = SubResource("Resource_uur6y")
+script = ExtResource("2_qmqdj")
+stats = SubResource("Resource_b4ihi")
+requirements = SubResource("Resource_uur6y")
 name = "Plate Armor"
-texture = SubResource("AtlasTexture_b4ihi")
-metadata/_custom_type_script = "uid://e5w1c4qv0tm3"
+texture = SubResource("AtlasTexture_nwcnn")
+slotTypeFlag = 8
+metadata/_custom_type_script = "uid://cw477xkfyq3la"

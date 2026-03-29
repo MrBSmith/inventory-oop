@@ -6,14 +6,15 @@
 
 [sub_resource type="Resource" id="Resource_5kvlf"]
 script = ExtResource("2_5kvlf")
-strength = 5
+hp = 10
 metadata/_custom_type_script = "uid://vvp404kusuhv"
 
 [sub_resource type="Resource" id="Resource_cg0i0"]
 script = ExtResource("2_5kvlf")
+strength = 7
 metadata/_custom_type_script = "uid://vvp404kusuhv"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5kvlf"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbtru"]
 atlas = ExtResource("2_toyaj")
 region = Rect2(0, 0, 45, 72)
 
@@ -22,5 +23,6 @@ script = ExtResource("1_j662n")
 stats = SubResource("Resource_cg0i0")
 requirements = SubResource("Resource_5kvlf")
 name = "Sword"
-texture = SubResource("AtlasTexture_5kvlf")
+texture = SubResource("AtlasTexture_mbtru")
+slotTypeFlag = 1
 metadata/_custom_type_script = "uid://cw477xkfyq3la"

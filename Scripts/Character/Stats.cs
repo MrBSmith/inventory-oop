@@ -8,22 +8,49 @@ using Godot;
 
 	[Signal] public delegate void ChangedEventHandler();
 
-    public void Add(Stats stats) {
-        maxHp = Mathf.Clamp(maxHp + stats.maxHp, 0, 999);
-        hp = Mathf.Clamp(hp + stats.hp, 0, 999);
-        defense = Mathf.Clamp(defense + stats.defense, 0, 999);
-        strength = Mathf.Clamp(strength + stats.strength, 0, 999);
+    public Stats Add(Stats stats, bool clamp = false) {
+        Stats result = new Stats();
+        var fields = typeof(Stats).GetFields();
 
-        EmitSignal(SignalName.Changed);
+        foreach (var field in fields) {
+            int a = (int)field.GetValue(this);
+            int b = (int)field.GetValue(stats);
+            if (clamp == true) {
+                field.SetValue(result, Mathf.Clamp(a + b, 0, 99));
+            } else {
+                field.SetValue(result, a + b);
+            }
+        }
+        return result;
     }
 
-    public Stats Diff(Stats stats) {
+    public Stats Substract(Stats stats, bool clamp = false) {
         Stats result = new Stats();
-        result.maxHp = maxHp - stats.maxHp;
-        result.hp = hp - stats.hp;
-        result.defense = defense - stats.defense;
-        result.strength = strength - stats.strength;
+        var fields = typeof(Stats).GetFields();
+
+        foreach (var field in fields) {
+            int a = (int)field.GetValue(this);
+            int b = (int)field.GetValue(stats);
+            if (clamp == true) {
+                field.SetValue(result, Mathf.Clamp(a - b, 0, 99));
+            } else {
+                field.SetValue(result, a - b);
+            }
+        }
         return result;
+    }
+
+    public bool meetsRequirments(Stats requirments) {
+        var fields = typeof(Stats).GetFields();
+
+        foreach (var field in fields) {
+            int stat = (int)field.GetValue(this);
+            int req = (int)field.GetValue(requirments);
+            if (stat < req) {
+                return false;
+            }
+        }
+        return true;
     }
 }
 

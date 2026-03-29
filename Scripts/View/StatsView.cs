@@ -44,10 +44,15 @@ using System;
 			return;
 		}
 		Show();
-		maxHpLabel.Text = $"Max hp: {stats.maxHp}";
-		hpLabel.Text = $"Hp: {stats.hp}";
-		defenseLabel.Text = $"Defense: {stats.defense}";
-		strengthLabel.Text = $"Force: {stats.strength}";
+        Stats result = (Stats)stats.Duplicate();
+		if (diff != null) {
+			result = result.Add(diff);
+		}
+
+		maxHpLabel.Text = $"Max hp: {result.maxHp}";
+		hpLabel.Text = $"Hp: {result.hp}";
+		defenseLabel.Text = $"Defense: {result.defense}";
+		strengthLabel.Text = $"Force: {result.strength}";
 
 		diffMaxHpLabel.Visible = (diff != null);
 		diffHpLabel.Visible = (diff != null);
@@ -58,19 +63,19 @@ using System;
 			return;
 		}
 
-		String MaxHpSign = (stats.maxHp >= 0) ? "+" : "-";
-		String HpSign    = (stats.hp >= 0) ? "+" : "-";
-		String DefSign   = (stats.defense >= 0) ? "+" : "-";
-		String StrSign   = (stats.strength >= 0) ? "+" : "-";
+		String MaxHpSign = (diff.maxHp >= 0) ? "+" : "-";
+		String HpSign    = (diff.hp >= 0) ? "+" : "-";
+		String DefSign   = (diff.defense >= 0) ? "+" : "-";
+		String StrSign   = (diff.strength >= 0) ? "+" : "-";
 
-		diffMaxHpLabel.Modulate    = (stats.maxHp >= 0) ? Colors.Green : Colors.Red;
-		diffHpLabel.Modulate       = (stats.hp >= 0) ? Colors.Green : Colors.Red;
-		diffDefenseLabel.Modulate  = (stats.defense >= 0) ? Colors.Green : Colors.Red;
-		diffStrengthLabel.Modulate = (stats.strength >= 0) ? Colors.Green : Colors.Red;
+		diffMaxHpLabel.Modulate    = (diff.maxHp >= 0) ? Colors.Green : Colors.Red;
+		diffHpLabel.Modulate       = (diff.hp >= 0) ? Colors.Green : Colors.Red;
+		diffDefenseLabel.Modulate  = (diff.defense >= 0) ? Colors.Green : Colors.Red;
+		diffStrengthLabel.Modulate = (diff.strength >= 0) ? Colors.Green : Colors.Red;
 
-		diffMaxHpLabel.Text = $"{MaxHpSign} {Math.Abs(diff.maxHp)}";
-		diffHpLabel.Text = $"{HpSign} {Math.Abs(diff.hp)}";
-		diffDefenseLabel.Text = $"{DefSign} {Math.Abs(diff.defense)}";
-		diffStrengthLabel.Text = $"{StrSign} {Math.Abs(diff.strength)}";
+		diffMaxHpLabel.Text    = $"({MaxHpSign} {Math.Abs(diff.maxHp)})";
+		diffHpLabel.Text       = $"({HpSign} {Math.Abs(diff.hp)})";
+		diffDefenseLabel.Text  = $"({DefSign} {Math.Abs(diff.defense)})";
+		diffStrengthLabel.Text = $"({StrSign} {Math.Abs(diff.strength)})";
 	}
 }
